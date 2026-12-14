@@ -1,35 +1,32 @@
-#Exemplificação de um app Bancario utilizando conhecimentos como comando While,If,print e input
+# App Bancario - While, If, print e input
 
-#Declarando as Variaveis op(operacao) e senha
-op=""
-senha=2018
+op = -1
+senha_correta = 2018
 
-#O comando While aparece aqui pra que a mensagem se repita até que o usuario insira o numero 0 ,
-#Ou seja ,assim que a variavel op for igual a zero,o sistema se encerra 
-#Utiliza se o If pra que assim que o Usuario aperte uma opçao receba uma mensagem correspondente
 while op != 0:
-  op=int(input("[0]Sair /n [1]saque /n[2]extrato /n: "))
+    op = int(input("\n[0] Sair \n[1] Saque \n[2] Extrato \nEscolha: "))
 
-  if op==1:
-     saque=int(input("[1]deseja prosseguir?SIM! /n [0]NAO,Cancelar /n:"))
-     if saque==1:
-       senha=int(input("insira sua senha de 4 digitos:"))
-       if senha==2018:
-          print("saque sendo efetuado...")
-          print("concluido com sucesso")
-       else:
-          print("senha invalida,nao podemos prosseguir ") 
+    if op == 1:
+        saque = int(input("\n[1] Deseja prosseguir? SIM! \n[0] NAO, Cancelar \nEscolha: "))
+        if saque == 1:
+            senha = int(input("Insira sua senha de 4 digitos: "))
+            if senha == senha_correta:
+                print("Saque sendo efetuado...")
+                print("Concluido com sucesso!")
+            else:
+                print("Senha invalida, nao podemos prosseguir")
+        else:
+            print("Saque cancelado")
 
-   
+    elif op == 2:
+        senha = int(input("Insira sua senha de 4 digitos: "))
+        if senha == senha_correta:
+            print("Extrato emitido com sucesso")
+        else:
+            print("Senha invalida, tente novamente mais tarde")
 
-#Como algo normal em app bancario,a variavel senha fica guardada no sistema pra que quando inserida(caso seja Verdadeira) possibilite 
-#o usuario acessar seus dados com segurança        
-  elif op==2:
-     senha=int(input("insira sua senha de 4 digitos:"))
-     if senha==2018:
-          print("extrato emitido com sucesso")
-     else:
-          print("senha invalida,tente novamente mais tarde ") 
-  
-  else :
-         print("saindo da plataforma")
+    elif op == 0:
+        print("Saindo da plataforma...")
+
+    else:
+        print("Opcao invalida, tente novamente")
